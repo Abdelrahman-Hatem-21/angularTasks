@@ -1,0 +1,47 @@
+<div class="container">
+    <div class="row">
+        <div class="col-8">
+            <div class="card">
+                <img [src]="currentImage" alt="" class="w-100">
+                <div class="card-body">
+                    <h4>{{post.title}}</h4>
+                    <p>{{post.body}}</p>  
+                </div>
+            </div>
+            <div class="col-8">
+            <h3>Related Posts</h3>
+            <ul class="list-unstyled">
+                <div class="row">
+                    @for(img of post.images; track $index){
+                <img [src]="img"
+                 (click)="changeImage(img)"
+                 class="img-thumbnail"
+                 style="width: 80px; height: 80px; cursor: pointer;">
+                }
+                    @for(item of allPosts | slice:0 :7;track $index){
+                        <div class="row col-6">
+                            <img src="{{item.images}}" alt=""routerLink="/posts/{{item.id}}" class="w-100">
+                        <li routerLink="/posts/{{item.id}}">-{{item.title}}</li>
+                        </div>
+                    }
+                </div>
+            </ul>
+            <button class="btn" (click)="handelReviwe()">reviwes</button>
+            @if(reviwe){
+                <div class="reviews mt-3">
+                <h4>Reviews:</h4>
+                @for (r of post.reviews; track $index) {
+                <div class="card mb-2">
+                    <div class="card-body">
+                    <p>{{ r.reviewerName }}</p>
+                    <p class="text-warning">{{ r.rating }}</p>
+                    <p>{{ r.comment }}</p>
+                    </div>
+                </div>
+                }
+            </div>
+            }
+        </div>
+        </div>
+    </div>
+</div>
